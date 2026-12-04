@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+  <title id="title">日本两代女性用户研究路径</title>
+  <desc id="desc">研究示意：18 至 30 岁女性测试角色共创与连续剧情，高龄女性测试语音陪伴与低操作负担。</desc>
+  <rect width="1000" height="440" fill="#f7f9f8"/>
+  <rect x="24" y="52" width="464" height="336" rx="5" fill="#e5f1ef"/>
+  <rect x="512" y="52" width="464" height="336" rx="5" fill="#f3e9e6"/>
+  <text x="48" y="32" fill="#657578" font-family="sans-serif" font-size="20" font-weight="700">研究假设 · 待日本访谈验证</text>
+  <text x="54" y="132" fill="#087c75" font-family="sans-serif" font-size="58" font-weight="800">18–30</text>
+  <text x="54" y="176" fill="#253236" font-family="sans-serif" font-size="28" font-weight="700">青年女性</text>
+  <text x="54" y="256" fill="#253236" font-family="sans-serif" font-size="32" font-weight="700">角色共创 · 声音</text>
+  <text x="54" y="306" fill="#657578" font-family="sans-serif" font-size="26">连续剧情 / 自主选择</text>
+  <text x="542" y="132" fill="#c5483b" font-family="sans-serif" font-size="58" font-weight="800">60+</text>
+  <text x="542" y="176" fill="#253236" font-family="sans-serif" font-size="28" font-weight="700">高龄女性</text>
+  <text x="542" y="256" fill="#253236" font-family="sans-serif" font-size="32" font-weight="700">语音陪伴 · 易操作</text>
+  <text x="542" y="306" fill="#657578" font-family="sans-serif" font-size="26">收费透明 / 日常回应</text>
+</svg>
