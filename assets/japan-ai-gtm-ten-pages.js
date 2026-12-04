@@ -82,7 +82,7 @@ const cardSets = {
     ['02','第一轮工作场景 TVC','2026.02 · 六类工作任务','2,702 次','SMN 在指定电视监测范围记录整月播出 2,702 次；该数字覆盖整月。','SMN 监测报告','https://www.so-netmedia.jp/assets/uploads/2026/03/27f296a8de59706d1be9f26e97e7b89f.pdf'],
     ['03','松坂桃李全国 TVC','2026.04.01 · 商谈与资料','1,894 万次','官方产品篇 YouTube 视频检索快照约 1,894 万次播放；包括付费分发的可能。','广告公告与采访','https://prtimes.jp/main/html/rd/p/000000008.000176655.html'],
     ['04','X 用户故事征集','2026.04.16 · 案例募集','通往《日经》','官方明确将入选用户案例用于 5 月 12 日报纸广告。','活动规则','https://prtimes.jp/main/html/rd/p/000000010.000176655.html'],
-    ['05','《日经》朝刊见报','2026.05.12 · 用户成果','纸媒背书','广告把用户提交的成果和“这则广告只用 Genspark 制作”的主张并置。','刊登公告','https://prtimes.jp/main/html/rd/p/000000011.000176655.html'],
+    ['05','《日经》朝刊见报','2026.05.12 · 用户成果','4 类用户案例','4 月 16 日开始在 X 征集用法，5 月 12 日将入选案例刊登在《日经》朝刊广告，展示资料制作、数据可视化、调研和漫画。','刊登公告','https://prtimes.jp/main/html/rd/p/000000011.000176655.html'],
     ['06','Genius Japan 社群','2026.08.19 · 地区大使','1,500+ 报名','Genspark 在复盘中自报活动报名超过 1,500 人；到场和自然裂变人数待核。','官方复盘','https://www.genspark.ai/ja/blog/japan-genius-launch']
   ],
   p4:[
@@ -262,16 +262,16 @@ const timelineEvents=[
   {date:'2024.09 / 12',label:'种子 Meetup',item:cardSets.p2[0],image:'p2-01'},
   {date:'2025.06',label:'本地顾问',item:cardSets.p2[2],image:'p2-03'},
   {date:'2025.06.21',label:'SPARK JAPAN',item:cardSets.p1[1],image:'p1-02'},
-  {date:'2026.01.28',label:'东京发布',item:cardSets.p3[0],image:'p3-01',month:'2026-01'},
+  {date:'2026.01.28',label:'东京发布会',milestone:true,item:cardSets.p3[0],image:'p3-01',month:'2026-01'},
   {date:'2026.02',label:'场景 TVC',item:cardSets.p3[1],image:'p3-02',month:'2026-02'},
-  {date:'2026.04.01',label:'松坂广告',item:cardSets.p3[2],image:'p3-03',month:'2026-04'},
+  {date:'2026.04.01',label:'松坂桃李 TVC',milestone:true,item:cardSets.p3[2],image:'p3-03',month:'2026-04'},
   {date:'2026.04.16',label:'X 案例征集',item:cardSets.p3[3],image:'p3-04',month:'2026-04'},
-  {date:'2026.05.12',label:'《日经》见报',item:cardSets.p3[4],image:'p3-05',month:'2026-05'},
+  {date:'2026.05.12',label:'X 用户案例登上《日经》',milestone:true,item:cardSets.p3[4],image:'p3-05',month:'2026-05'},
   {date:'2026.08.19',label:'Genius 大使',item:cardSets.p3[5],image:'p3-06',month:'2026-08'},
   {date:'2026.11.05',label:'Genspark Day',item:['','Genspark Day 秋 Tokyo','线下体验与企业对话','现场活动','涩谷 Hikarie 活动页列出产品演示和工作坊；实际到场与转化需活动方数据。','官方活动页','https://www.genspark.ai/ja/business/events/gday-2026-autumn'],image:'chart-marketing-2026-11',month:'2026-11'}
 ];
 const timelineAxis=document.getElementById('campaign-axis');
-timelineAxis.innerHTML=timelineEvents.map((event,index)=>`<button type="button" class="event-node" data-event-index="${index}" aria-controls="campaign-selected" aria-pressed="false"><span class="event-node-dot"></span><time>${event.date}</time><strong>${event.label}</strong></button>`).join('');
+timelineAxis.innerHTML=timelineEvents.map((event,index)=>`<button type="button" class="event-node${event.milestone ? ' milestone' : ''}" data-event-index="${index}" aria-controls="campaign-selected" aria-pressed="false"><span class="event-node-dot"></span><time>${event.date}</time><strong>${event.label}</strong></button>`).join('');
 function setTimelineDetail(index){
   const event=timelineEvents[index];
   if(!event)return;
