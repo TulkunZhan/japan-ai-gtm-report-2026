@@ -1,6 +1,6 @@
 # 日本 AI GTM 研究：分享站点
 
-这是十一页交互式报告的 GitHub Pages 发布目录。`index.html` 是入口，`assets/` 含本报告使用的图片、样式和脚本，`evidence.html` 是浏览器可读的证据日志，Markdown 文件保留原始文本。上传时保持目录结构不变。
+这是六页交互式报告的 GitHub Pages 发布目录。`index.html` 是入口，`assets/` 含本报告使用的图片、样式和脚本，`evidence.html` 是浏览器可读的证据日志，Markdown 文件保留原始文本。上传时保持目录结构不变。
 
 ## GitHub Pages 发布
 

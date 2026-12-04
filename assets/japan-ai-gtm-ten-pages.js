@@ -9,7 +9,8 @@ const GTM_IMAGE_ASSETS = {
   'p4-01':'assets/source-p4-01-impress.jpg',
   'p4-02':'assets/source-p4-02-ants.jpg',
   'p4-03':'assets/source-p4-03-matsuzaka.jpg',
-  'p4-04':'assets/source-p4-04-nikkei.jpg',
+  'p4-04':'assets/source-p3-marketing-2026-04.jpg',
+  'p4-05':'assets/source-p4-04-nikkei.jpg',
   'p3-01':'assets/source-p4-01-impress.jpg',
   'p3-02':'assets/source-p3-marketing-2026-02.jpg',
   'p3-03':'assets/source-p4-03-matsuzaka.jpg',
@@ -71,7 +72,7 @@ const cardSets = {
     ['03','三年套餐的价格呈现','用户提供的购买对比图','约 2 万日元','图示写明“三年一括购买”相对逐年购买约便宜 2 万日元。截图没有产品名称与适用日期，具体报价和优惠条件待原页核查。','素材口径','evidence.html']
   ],
   p2:[
-    ['01','ADP 的种子活动','2024 年已在场','2024','组织者自报 9 月 500 人场、12 月 566 人报名。报名、容量与实到人数分别记录。','组织者原文','https://note.com/ai_futurestudy/n/na6fc28af7a88'],
+    ['01','ADP 的种子活动','2024 年已在场','500 人场 / 566 报名','组织者自报 9 月 500 人场、12 月 566 人报名。报名、容量与实到人数分别记录。','组织者原文','https://note.com/ai_futurestudy/n/na6fc28af7a88'],
     ['02','Super Agent','从搜索进入任务','2025.04','公开产品更新将一次输入、多步执行与最终成果放进同一叙事。','Genspark 原文','https://www.genspark.ai/blog/genspark-super-agent'],
     ['03','行业顾问 + Meetup','本地讲述者成形','8 人 / 89 人','SHORT STOP 公布八名行业顾问；btrax 的活动清单列出东京 Meetup 89 人。','顾问公告','https://prtimes.jp/main/html/rd/p/000000002.000161443.html'],
     ['04','Sourcenext Plus','日本采购入口','2025.11','Plus 开卖时间早于 2026 年全国 TVC；渠道与支付基础已开始建立。','伙伴公告','https://sourcenext.co.jp/pressrelease_html/JS/2025/2025112801']
@@ -88,7 +89,8 @@ const cardSets = {
     ['01','东京发布会','媒体与受邀来宾','14.936M','2026.01 全球网站访问估算；现场艺人约五分钟完成资料任务。日本活动实际到场数据待核。','现场报道','https://www.watch.impress.co.jp/docs/news/2081534.html'],
     ['02','素人场景 TVC','办公人群的日常任务','17.707M','2026.02 全球网站访问估算；SMN 指定范围整月记录 TVC 2,702 次。','制作方原页','https://antscr.co.jp/works/926547/'],
     ['03','松坂桃李 TVC','资料制作与商谈逆转','20.196M','2026.04 全球网站访问估算；官方产品篇 YouTube 检索快照 18,947,721 次播放。','广告公告','https://prtimes.jp/main/html/rd/p/000000008.000176655.html'],
-    ['04','X 案例 →《日经》','用户成果进入商务媒介','15.347M','2026.05 全球网站访问估算；4 月 16–23 日征集，5 月 12 日见报。X 官方月净涨粉待平台后台。','刊登公告','https://prtimes.jp/main/html/rd/p/000000011.000176655.html']
+    ['04','X 用户故事征集','用户与创作者提交案例','20.196M','2026.04 全球网站访问估算；4 月 16–23 日有奖征集，入选案例将用于《日经》广告。X 官方月净涨粉待平台后台。','活动规则','https://prtimes.jp/main/html/rd/p/000000010.000176655.html'],
+    ['05','《日经》朝刊见报','用户成果进入商务媒介','15.347M','2026.05 全球网站访问估算；5 月 12 日见报，广告展示用户成果与产品制作能力。','刊登公告','https://prtimes.jp/main/html/rd/p/000000011.000176655.html']
   ],
   p5:[
     ['2025','Plus 已开卖','个人用户采购入口','11 月','Sourcenext 于全国广告投放前推出 Plus。','伙伴公告','https://sourcenext.co.jp/pressrelease_html/JS/2025/2025112801'],
@@ -120,6 +122,7 @@ const cardSets = {
 };
 
 document.querySelectorAll('[data-card-set]').forEach(container=>{
+  if (container.closest('[hidden]')) return;
   const set=container.dataset.cardSet;
   container.innerHTML=(cardSets[set]||[]).map((item,index)=>{
     const [number,title,subtitle,metric,body,sourceLabel,sourceUrl]=item;
@@ -165,6 +168,18 @@ document.querySelectorAll('.media-zoom.has-image').forEach(button=>button.addEve
 imageDialog.querySelector('.lightbox-close').addEventListener('click',()=>imageDialog.close());
 imageDialog.addEventListener('click',event=>{if(event.target===imageDialog)imageDialog.close()});
 imageDialog.addEventListener('close',()=>lastZoomTrigger?.focus());
+document.addEventListener('click',event=>{
+  const button=event.target.closest('.axis-card-media');
+  if(!button)return;
+  imageDialog.querySelector('.lightbox-head strong').textContent=button.dataset.title;
+  imageDialog.querySelector('.lightbox-scroll img').src=button.dataset.zoom||button.dataset.image;
+  imageDialog.querySelector('.lightbox-scroll img').alt=button.dataset.title;
+  const link=imageDialog.querySelector('.lightbox-source');
+  link.href=button.dataset.source;
+  link.textContent=`查看${button.dataset.sourceLabel} ↗`;
+  lastZoomTrigger=button;
+  imageDialog.showModal();
+});
 
 document.querySelectorAll('.flip-trigger').forEach(button => {
   button.addEventListener('click', () => {
@@ -236,13 +251,65 @@ function svg(tag, attrs){
   return el;
 }
 
-function setChartDetail(type, month){
-  const item=type==='visits'
-    ? [`${month} 全球网站访问估算 ${months.find(row=>row.month===month)?.visits}M`,'AlphaMoat 流量估算','https://www.alphamoat.ai/ja/ai/genspark-ai']
-    : chartSources[type]?.[month];
-  if(!item)return;
+function renderAxisCard(item,imageId,eyebrow,context=''){
+  const [,title,subtitle,metric,body,sourceLabel,sourceUrl]=item;
+  const image=GTM_IMAGE_ASSETS[imageId];
+  const media=image?`<button class="axis-card-media" type="button" data-image="${image}" data-zoom="${GTM_ZOOM_ASSETS[imageId]||image}" data-title="${title}" data-source="${sourceUrl}" data-source-label="${sourceLabel}" aria-label="放大查看${title}来源图"><img src="${image}" alt="${title}来源图"><span>放大查看</span></button>`:'';
+  return `<article class="axis-card">${media}<div class="axis-card-copy"><div class="axis-card-date">${eyebrow}</div><h3>${title}</h3><p class="axis-card-subtitle">${subtitle}</p><strong class="axis-card-metric">${metric}</strong><p>${body}</p>${context?`<p class="axis-card-context">${context}</p>`:''}<a href="${sourceUrl}" target="_blank" rel="noopener">${sourceLabel} ↗</a></div></article>`;
+}
+
+const timelineEvents=[
+  {date:'2024.09 / 12',label:'种子 Meetup',item:cardSets.p2[0],image:'p2-01'},
+  {date:'2025.06',label:'本地顾问',item:cardSets.p2[2],image:'p2-03'},
+  {date:'2025.06.21',label:'SPARK JAPAN',item:cardSets.p1[1],image:'p1-02'},
+  {date:'2026.01.28',label:'东京发布',item:cardSets.p3[0],image:'p3-01',month:'2026-01'},
+  {date:'2026.02',label:'场景 TVC',item:cardSets.p3[1],image:'p3-02',month:'2026-02'},
+  {date:'2026.04.01',label:'松坂广告',item:cardSets.p3[2],image:'p3-03',month:'2026-04'},
+  {date:'2026.04.16',label:'X 案例征集',item:cardSets.p3[3],image:'p3-04',month:'2026-04'},
+  {date:'2026.05.12',label:'《日经》见报',item:cardSets.p3[4],image:'p3-05',month:'2026-05'},
+  {date:'2026.08.19',label:'Genius 大使',item:cardSets.p3[5],image:'p3-06',month:'2026-08'},
+  {date:'2026.11.05',label:'Genspark Day',item:['','Genspark Day 秋 Tokyo','线下体验与企业对话','现场活动','涩谷 Hikarie 活动页列出产品演示和工作坊；实际到场与转化需活动方数据。','官方活动页','https://www.genspark.ai/ja/business/events/gday-2026-autumn'],image:'chart-marketing-2026-11',month:'2026-11'}
+];
+const timelineAxis=document.getElementById('campaign-axis');
+timelineAxis.innerHTML=timelineEvents.map((event,index)=>`<button type="button" class="event-node" data-event-index="${index}" aria-controls="campaign-selected" aria-pressed="false"><span class="event-node-dot"></span><time>${event.date}</time><strong>${event.label}</strong></button>`).join('');
+function setTimelineDetail(index){
+  const event=timelineEvents[index];
+  if(!event)return;
+  const visits=months.find(row=>row.month===event.month)?.visits;
+  const context=visits?`${event.month} 全球网站访问估算 ${visits.toFixed(3)}M；不等于日本独立用户。`:'';
+  document.getElementById('campaign-selected').innerHTML=renderAxisCard(event.item,event.image,event.date,context);
+  timelineAxis.querySelectorAll('.event-node').forEach((node,i)=>node.setAttribute('aria-pressed',String(i===index)));
+}
+timelineAxis.addEventListener('click',event=>{
+  const node=event.target.closest('.event-node');
+  if(node)setTimelineDetail(Number(node.dataset.eventIndex));
+});
+setTimelineDetail(0);
+
+const marketingCardMonths={
+  '2026-01':[0], '2026-02':[1], '2026-04':[2,3], '2026-05':[4], '2026-08':[5]
+};
+let selectedChart={type:'marketing',month:'2026-01'};
+function setChartDetail(type,month){
   const detail=document.getElementById('chart-selected');
-  detail.innerHTML=`<strong>${month} · ${item[0]}</strong><a href="${item[2]}" target="_blank" rel="noopener">${item[1]} ↗</a>`;
+  const row=months.find(item=>item.month===month);
+  const indices=type==='marketing'?marketingCardMonths[month]:null;
+  let cards=[];
+  if(indices){
+    cards=indices.map(index=>renderAxisCard(cardSets.p3[index],`p3-${String(index+1).padStart(2,'0')}`,cardSets.p3[index][2]));
+  }else if(type==='visits'){
+    const item=['', '全球网站访问估算',month,`${row.visits.toFixed(3)}M`,'AlphaMoat 给出的全球网站访问估算；日本连续月度访问与注册量暂无同口径公开序列。','AlphaMoat 估算','https://www.alphamoat.ai/ja/ai/genspark-ai'];
+    cards=[renderAxisCard(item,'',month)];
+  }else{
+    const source=chartSources[type]?.[month];
+    if(!source)return;
+    const metric=type==='fund'?`$${row.fund}M`:String(row[type]);
+    const item=['',source[0],chartConfig[type].label,metric,`${month} 的公开披露节点。融资为累计金额；产品与营销为本研究编码的当月节点数。`,source[1],source[2]];
+    cards=[renderAxisCard(item,`chart-${type}-${month}`,month)];
+  }
+  detail.innerHTML=`<div class="axis-card-heading"><strong>${month} · ${chartConfig[type].label}</strong><span>${cards.length} 个对应事件</span></div>${cards.join('')}`;
+  selectedChart={type,month};
+  document.querySelectorAll('.chart-svg .point').forEach(dot=>dot.classList.toggle('is-selected',dot.dataset.type===type&&dot.dataset.month===month));
 }
 
 function renderChart(id, types, normalized){
@@ -273,7 +340,7 @@ function renderChart(id, types, normalized){
       root.append(svg('polyline',{class:'path',points:points.map(p=>`${x(p.i)},${y(p.value/peak)}`).join(' '),stroke:config.color,'stroke-dasharray':type==='fund'?'5 4':''}));
     }
     points.forEach(point=>{
-      const dot=svg('circle',{class:'point',cx:x(point.i),cy:y(point.value/peak),r:normalized?5:4,fill:config.color,tabindex:'0',role:'button','aria-label':`${point.month} ${config.label} ${point.value}`});
+      const dot=svg('circle',{class:`point${selectedChart.type===type&&selectedChart.month===point.month?' is-selected':''}`,cx:x(point.i),cy:y(point.value/peak),r:normalized?6:5,fill:config.color,tabindex:'0',role:'button','aria-label':`${point.month} ${config.label} ${point.value}`,'data-type':type,'data-month':point.month});
       const title=svg('title',{});title.textContent=`${point.month} · ${point.value} · 点击查看事件`;dot.append(title);
       const open=()=>setChartDetail(type,point.month);
       dot.addEventListener('click',open);
@@ -292,12 +359,26 @@ document.querySelectorAll('[data-chart-mode]').forEach(button=>button.addEventLi
   renderChart('overlayChart',mode==='all'?['fund','product','marketing']:mode==='visits'?['fund','product','marketing','visits']:[mode],true);
 }));
 
-document.getElementById('trend-rows').innerHTML=months.map(row=>`<tr><td>${row.month}</td><td>${row.fund??'—'}</td><td>${row.valuation??'—'}</td><td>${row.product}</td><td>${row.marketing}</td><td>${row.visits?.toFixed(3)??'—'}</td><td>${row.note}</td></tr>`).join('');
 setChartDetail('marketing','2026-01');
+
+const budgetTarget=document.getElementById('budget-content');
+document.querySelectorAll('#p9 .page-dek, #p9 .table-wrap, #p9 .footer-note').forEach(node=>budgetTarget.append(node));
+const technologyTarget=document.getElementById('technology-content');
+document.querySelectorAll('#p11 .page-dek, #p11 .product-priority, #p11 .recommend-grid, #p11 .recommend-decision, #p11 .footer-note').forEach(node=>technologyTarget.append(node));
+
+const reportMain=document.querySelector('main');
+['p6','p3','p5','p7','p8','p10'].forEach(id=>reportMain.append(document.getElementById(id)));
+
+const legacyTargets={'#p1':'#p6','#p2':'#p6','#p4':'#p3','#p9':'#p8','#p11':'#p10'};
+const redirect=legacyTargets[location.hash];
+if(redirect){
+  history.replaceState(null,'',redirect);
+  document.querySelector(redirect)?.scrollIntoView();
+}
 
 const navLinks=[...document.querySelectorAll('.page-nav a')];
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(!entry.isIntersecting)return;
   navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
 }),{rootMargin:'-25% 0px -65% 0px'});
-document.querySelectorAll('.report-page').forEach(page=>observer.observe(page));
+document.querySelectorAll('.report-page:not([hidden])').forEach(page=>observer.observe(page));
