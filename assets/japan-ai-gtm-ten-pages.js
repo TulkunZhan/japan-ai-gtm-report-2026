@@ -361,15 +361,14 @@ document.querySelectorAll('[data-chart-mode]').forEach(button=>button.addEventLi
 
 setChartDetail('marketing','2026-01');
 
-const budgetTarget=document.getElementById('budget-content');
-document.querySelectorAll('#p9 .page-dek, #p9 .table-wrap, #p9 .footer-note').forEach(node=>budgetTarget.append(node));
 const technologyTarget=document.getElementById('technology-content');
 document.querySelectorAll('#p11 .page-dek, #p11 .product-priority, #p11 .recommend-grid, #p11 .recommend-decision, #p11 .footer-note').forEach(node=>technologyTarget.append(node));
 
 const reportMain=document.querySelector('main');
 ['p6','p3','p5','p7','p8','p10'].forEach(id=>reportMain.append(document.getElementById(id)));
 
-const legacyTargets={'#p1':'#p6','#p2':'#p6','#p4':'#p3','#p9':'#p8','#p11':'#p10'};
+const legacyTargets={'#p1':'#p6','#p2':'#p6','#p4':'#p3','#p9':'#p5','#p11':'#p10'};
+legacyTargets['#budget-details']='#p5';
 const redirect=legacyTargets[location.hash];
 if(redirect){
   history.replaceState(null,'',redirect);
