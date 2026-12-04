@@ -68,7 +68,7 @@ const cardSets = {
   p1:[
     ['01','从 AI 搜索进入 Agent','Custom Super Agent 视频封面','2025.10.15','用户提供的图片与 Genspark 官方文章封面相符。Custom Super Agent 将“一次输入，配置专属 Agent”作为可展示的产品行为。','产品原文','https://www.genspark.ai/blog/genspark-custom-agent'],
     ['02','SPARK JAPAN 2025','行业大使活动海报','6 月 21 日','用户提供的海报标有 Genspark Industry Ambassador Program、SPARK JAPAN 2025 和 6 月 21 日。海报中的人数是活动宣传数字，实际到场需活动复盘。','活动复盘','https://note.com/genspark_i_amb/n/ne0755e0f16dc'],
-    ['03','三年套餐的价格呈现','用户提供的购买对比图','约 2 万日元','图示写明“三年一括购买”相对逐年购买约便宜 2 万日元。截图没有产品名称与适用日期，具体报价和优惠条件待原页核查。','素材口径','japan-ai-gtm-eight-pages-evidence.md']
+    ['03','三年套餐的价格呈现','用户提供的购买对比图','约 2 万日元','图示写明“三年一括购买”相对逐年购买约便宜 2 万日元。截图没有产品名称与适用日期，具体报价和优惠条件待原页核查。','素材口径','evidence.html']
   ],
   p2:[
     ['01','ADP 的种子活动','2024 年已在场','2024','组织者自报 9 月 500 人场、12 月 566 人报名。报名、容量与实到人数分别记录。','组织者原文','https://note.com/ai_futurestudy/n/na6fc28af7a88'],

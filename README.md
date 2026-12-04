@@ -1,13 +1,14 @@
 # 日本 AI GTM 研究：分享站点
 
-这是十一页交互式报告的 GitHub Pages 发布目录。`index.html` 是入口，`assets/` 含本报告使用的图片、样式和脚本，`japan-ai-gtm-eight-pages-evidence.md` 是可从第三页打开的证据日志。上传时保持目录结构不变。
+这是十一页交互式报告的 GitHub Pages 发布目录。`index.html` 是入口，`assets/` 含本报告使用的图片、样式和脚本，`evidence.html` 是浏览器可读的证据日志，Markdown 文件保留原始文本。上传时保持目录结构不变。
 
 ## GitHub Pages 发布
 
-1. 将本目录内容放在仓库根目录。当前预备仓库是 `TulkunZhan/japan-ai-gtm-report-2026`。
-2. 当前账号的 Pages 设置要求升级套餐或将仓库改为 public；公开仓库会让报告、图片与证据日志一并公开。
-3. 获得公开发布授权后，在仓库 Settings > Pages 中选择 Deploy from a branch，分支选 `main`，目录选 `/ (root)`。
-4. 等待 Pages 显示网址后，打开首页和第 3、7 页，核对折线图、翻面卡片、放大图片及证据日志。
+仓库：`https://github.com/TulkunZhan/japan-ai-gtm-report-2026`
+
+分享网址：`https://tulkunzhan.github.io/japan-ai-gtm-report-2026/`
+
+Pages 从 `main` 分支的仓库根目录部署。更新本目录并推送到 `main` 后，等待 Pages 构建完成，再核对首页、第 3、7 页和证据日志。
 
 全部站内资源均使用相对路径，因此项目 Pages 地址 `https://<账号>.github.io/<仓库>/` 可以直接使用。分享时发该地址，勿发本地 `file://` 路径。
 
