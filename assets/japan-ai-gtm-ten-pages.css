@@ -90,7 +90,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* Six-page reading order; the hidden sections retain historical source content for the merged appendices. */
 main{display:flex;flex-direction:column}
 section[hidden]{display:none!important}
-#p6{order:1}#p3{order:2}#p5{order:3}#p7{order:4}#p8{order:5}#p10{order:6}
+#p6{order:1}#p3{order:2}#p5{order:3}#p7{order:4}#p8{order:5}#p10{order:6}#methods{order:7}
+.purpose{font-size:clamp(18px,2vw,25px);line-height:1.5}
 .event-axis{display:flex;position:relative;gap:0;overflow-x:auto;padding:16px 2px 22px;margin:8px 0 14px;scrollbar-color:#a8b6b3 transparent;scrollbar-width:thin}
 .event-axis::before{content:"";position:absolute;top:31px;left:8px;right:8px;height:3px;background:var(--ink)}
 .event-node{position:relative;flex:1 0 116px;min-width:116px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;background:transparent;color:var(--ink);text-align:left;padding:0 9px 8px;cursor:pointer}
