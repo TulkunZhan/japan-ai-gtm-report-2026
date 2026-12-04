@@ -4,9 +4,10 @@
 
 ## GitHub Pages 发布
 
-1. 将本目录内容放在仓库根目录。
-2. 在仓库 Settings > Pages 中选择 Deploy from a branch，分支选 `main`，目录选 `/ (root)`。
-3. 等待 Pages 显示网址后，打开首页和第 3、7 页，核对折线图、翻面卡片、放大图片及证据日志。
+1. 将本目录内容放在仓库根目录。当前预备仓库是 `TulkunZhan/japan-ai-gtm-report-2026`。
+2. 当前账号的 Pages 设置要求升级套餐或将仓库改为 public；公开仓库会让报告、图片与证据日志一并公开。
+3. 获得公开发布授权后，在仓库 Settings > Pages 中选择 Deploy from a branch，分支选 `main`，目录选 `/ (root)`。
+4. 等待 Pages 显示网址后，打开首页和第 3、7 页，核对折线图、翻面卡片、放大图片及证据日志。
 
 全部站内资源均使用相对路径，因此项目 Pages 地址 `https://<账号>.github.io/<仓库>/` 可以直接使用。分享时发该地址，勿发本地 `file://` 路径。
 
